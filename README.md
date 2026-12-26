@@ -1,11 +1,11 @@
-# maruremote
+# MaruRemote
 
-**maruremote**는 별도 설치 과정 없이 단일 실행파일로 실행해 웹 브라우저에서 바로 원격 데스크톱을 제어할 수 있는 초경량 원격 제어 서비스입니다.
+**MaruRemote**는 웹 브라우저에서 바로 원격 데스크톱을 제어할 수 있는 초경량 원격 제어 서비스입니다.
 
 - 홈페이지: https://remote.highmaru.com
 - 공식 다운로드: https://github.com/dirmich/maru_remote/releases/latest
 
-> 이 저장소는 **maruremote 실행파일 배포(Releases)와 서비스 소개 전용** 공개 저장소입니다.
+> 이 저장소는 **MaruRemote 실행파일 배포(Releases)와 서비스 소개 전용** 공개 저장소입니다.
 
 ## 필수 사전 요구사항 (Tailscale)
 
@@ -14,7 +14,7 @@
 
 ## 주요 특장점
 
-- **단일 실행파일 · 초경량 상주**: 설치 마법사 없이 바로 실행되며, 원격 접속자가 없을 때는 화면 캡처와 인코딩을 전혀 수행하지 않습니다.
+- **초경량 상주**: 원격 접속자가 없을 때는 화면 캡처와 인코딩을 전혀 수행하지 않습니다.
 - **브라우저에서 바로 제어**: 원격 측에 별도 뷰어 앱을 깔지 않고 웹 브라우저에서 Google 로그인 후 내 기기를 클릭해 바로 제어합니다.
 - **P2P 직접 연결 우선**: 영상·오디오·키보드/마우스 입력은 WebRTC P2P 직접 연결로 저지연 전송되며, NAT로 막힌 환경에서만 안전하게 릴레이를 경유합니다.
 - **강력한 보안**: 계정별 기기 격리, 기기별 토큰 즉시 폐기, 원격 제어 시작 시 재인증, 기기별 접속 시도 기록(성공·실패·IP·사용자·접속 방식)과 평소와 다른 IP·반복 실패 자동 표시 및 보안 경고 알림, 보기만 모드를 지원합니다.
@@ -23,40 +23,37 @@
 
 ## 다운로드 (6종 지원)
 
-[Releases 페이지](https://github.com/dirmich/maru_remote/releases/latest) 또는 [maruremote 홈페이지 다운로드](https://remote.highmaru.com/downloads)에서 운영체제와 CPU에 맞는 실행파일을 내려받으세요.
+[Releases 페이지](https://github.com/dirmich/maru_remote/releases/latest) 또는 [MaruRemote 홈페이지 다운로드](https://remote.highmaru.com/downloads)에서 운영체제와 CPU에 맞는 파일을 내려받으세요.
 
 | 운영체제 | 아키텍처 | 파일명 |
 |---|---|---|
 | Windows 10/11 | x64 (`amd64`) | `maruremote-windows-amd64.exe` |
 | Windows 11 | ARM64 (`arm64`) | `maruremote-windows-arm64.exe` |
-| macOS 13+ | Apple Silicon (`arm64`) | `maruremote-macos-arm64` |
-| macOS 13+ | Intel (`amd64`) | `maruremote-macos-amd64` |
+| macOS 13+ | Apple Silicon (`arm64`) | `MaruRemote-macos-arm64.zip` (`MaruRemote.app`) |
+| macOS 13+ | Intel (`amd64`) | `MaruRemote-macos-amd64.zip` (`MaruRemote.app`) |
 | Linux | x86_64 (`amd64`) | `maruremote-linux-amd64` |
 | Linux | ARM64 (`arm64`) | `maruremote-linux-arm64` |
 
 ## 빠른 시작
 
 1. **Tailscale 설치 · 로그인 (필수)**: 원격으로 등록할 모든 컴퓨터에 [Tailscale](https://tailscale.com/download)을 먼저 설치하고 로그인해 연결 상태를 확인합니다.
-2. **실행파일 실행**: 내려받은 파일을 실행하면 트레이(Windows/Linux) 또는 메뉴바(macOS)에 maruremote 아이콘과 Tailscale 연결 상태가 표시됩니다. 한 번 실행해 두면 재부팅 후 자동 실행, 비정상 종료 시 자동 재시작, 유휴 시 자동 업데이트 및 재시작으로 원격 PC에 다시 갈 필요 없이 상시 연결이 유지됩니다(자동 시작과 자동 업데이트는 트레이/메뉴바 또는 설정에서 언제든 켜고 끌 수 있으며 설정값은 기기에 저장됩니다).
+2. **MaruRemote 실행**: macOS는 내려받은 `.zip`의 압축을 풀어 **`MaruRemote.app`**을 응용 프로그램 폴더로 옮긴 뒤 실행하고, Windows/Linux는 실행파일을 실행합니다. 트레이(Windows/Linux) 또는 메뉴바(macOS)에 MaruRemote 아이콘과 Tailscale 연결 상태가 표시되며, 재부팅 후 자동 실행·비정상 종료 시 자동 재시작·유휴 시 자동 업데이트 및 재시작이 기본으로 동작합니다(트레이/메뉴바 또는 설정에서 언제든 켜고 끌 수 있으며 설정값은 기기에 저장됩니다).
 3. **기기 등록 · 원격 재등록**: 첫 실행 시 기본 브라우저가 열리면 Google 계정으로 로그인하고 화면의 확인 코드를 확인한 뒤 기기를 등록합니다. 다른 컴퓨터나 모바일 브라우저에서 로그인하고 싶다면 트레이/메뉴바의 **등록 링크 복사** 메뉴로 링크(만료 시간 표시)를 복사해 열 수 있으며, 등록이 완료되면 링크는 즉시 만료되어 다시 사용할 수 없습니다. 처음 정한 기기 이름은 기기에 저장되어 같은 컴퓨터를 다시 등록해도 ID와 이름이 유지되고 중복으로 쌓이지 않으며, 홈페이지나 설정에서 바꾼 이름도 함께 저장됩니다. 나중에 토큰 폐기나 삭제로 등록이 풀려도 에이전트가 백그라운드에서 재등록을 대기하므로, 원격 PC에 가지 않고 홈페이지에서 **원격 다시 등록** 버튼으로 바로 다시 연결할 수 있습니다.
 4. **원격 연결 · 그룹 관리 · 원격 재시작**: [remote.highmaru.com](https://remote.highmaru.com)의 **내 기기** 목록에서 그룹별로 기기를 정리(그룹 만들기·이름 변경·넣고 빼기·접기)하고 온라인 상태인 기기를 누르면 바로 원격 화면이 열립니다. 기기별 접속 시도 기록과 이상 접근 경고도 홈페이지에서 확인할 수 있으며, 필요할 때 **재시작**을 눌러 에이전트를 스스로 다시 시작하게 할 수 있습니다.
 
 ### macOS 권한 설정 안내
-- 첫 실행 시 **화면 기록** 또는 **손쉬운 사용** 권한이 꺼져 있으면 권한 상태와 시스템 설정 바로가기 안내 창이 자동으로 표시됩니다. 최초 1회만 허용하면 리부팅·업데이트 후에도 권한이 유지됩니다.
+- `MaruRemote.app`은 Developer ID 서명과 Apple 공증(스테이플링 포함)이 적용된 정식 macOS 앱 번들입니다.
+- 첫 실행 시 **화면 기록** 또는 **손쉬운 사용** 권한이 꺼져 있으면 macOS 권한 요청을 자동으로 실행해 **시스템 설정 → 개인정보 보호 및 보안** 목록에 **`MaruRemote`**(아이콘 포함)를 꺼진 상태로 추가하고, 설정 화면을 바로 여는 버튼이 포함된 안내 창을 표시합니다(`+` 버튼으로 직접 추가할 필요 없이 스위치만 켜면 됩니다). 최초 1회만 허용하면 리부팅·업데이트 후에도 권한이 유지됩니다.
 - 메뉴바 아이콘의 **화면 기록 설정 열기** / **손쉬운 사용 설정 열기**에서도 언제든 **시스템 설정 → 개인정보 보호 및 보안**으로 바로 이동할 수 있습니다.
-- 터미널에서 실행 권한이 필요할 경우:
-  ```bash
-  chmod +x maruremote-macos-arm64  # Apple Silicon
-  chmod +x maruremote-macos-amd64  # Intel
-  ```
+- macOS **로그인 항목(Login Items)**에도 회사명이 아닌 **`MaruRemote`** 앱 이름과 아이콘으로 표시됩니다.
 
 ## 파일 무결성 확인 (SHA-256)
 
-모든 릴리스에는 전체 실행파일의 체크섬을 담은 `SHA256SUMS.txt`와 `manifest.json`이 함께 제공됩니다.
+모든 릴리스에는 전체 파일의 체크섬을 담은 `SHA256SUMS.txt`와 `manifest.json`이 함께 제공됩니다.
 
 ```bash
 # macOS / Linux
-shasum -a 256 maruremote-macos-arm64
+shasum -a 256 MaruRemote-macos-arm64.zip
 
 # Windows (PowerShell)
 Get-FileHash .\maruremote-windows-amd64.exe -Algorithm SHA256
@@ -65,4 +62,4 @@ Get-FileHash .\maruremote-windows-amd64.exe -Algorithm SHA256
 ## 업데이트 안내
 
 - 에이전트는 시작 시와 주기적으로 최신 버전을 확인하며, **자동 업데이트 (유휴 시 자동 적용 후 자동 재시작)**가 기본으로 켜져 있습니다(트레이/메뉴바에서 언제든 켜고 끌 수 있습니다).
-- 원격 제어 중에는 연결을 끊지 않고 제어가 끝난 뒤 적용하며, 업데이트 중 오류가 발생하면 기존 실행파일로 자동 복구됩니다.
+- 원격 제어 중에는 연결을 끊지 않고 제어가 끝난 뒤 적용하며, 업데이트 중 오류가 발생하면 기존 파일로 자동 복구됩니다.
