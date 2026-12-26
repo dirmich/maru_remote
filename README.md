@@ -2,7 +2,7 @@
 
 **maruremote**는 별도 설치 과정 없이 단일 실행파일로 실행해 웹 브라우저에서 바로 원격 데스크톱을 제어할 수 있는 초경량 원격 제어 서비스입니다.
 
-- 홈페이지: https://maruremote.highmaru.com
+- 홈페이지: https://remote.highmaru.com
 - 공식 다운로드: https://github.com/dirmich/maru_remote/releases/latest
 
 > 이 저장소는 **maruremote 실행파일 배포(Releases)와 서비스 소개 전용** 공개 저장소입니다.
@@ -17,7 +17,7 @@
 
 ## 다운로드 (6종 지원)
 
-[Releases 페이지](https://github.com/dirmich/maru_remote/releases/latest) 또는 [maruremote 홈페이지 다운로드](https://maruremote.highmaru.com/downloads)에서 운영체제와 CPU에 맞는 실행파일을 내려받으세요.
+[Releases 페이지](https://github.com/dirmich/maru_remote/releases/latest) 또는 [maruremote 홈페이지 다운로드](https://remote.highmaru.com/downloads)에서 운영체제와 CPU에 맞는 실행파일을 내려받으세요.
 
 | 운영체제 | 아키텍처 | 파일명 |
 |---|---|---|
@@ -30,17 +30,18 @@
 
 ## 빠른 시작
 
-1. **실행파일 실행**: 내려받은 파일을 실행하면 트레이(Windows/Linux) 또는 메뉴바(macOS)에 maruremote 아이콘이 표시됩니다.
+1. **실행파일 실행**: 내려받은 파일을 실행하면 트레이(Windows/Linux) 또는 메뉴바(macOS)에 maruremote 아이콘이 표시되며, 재부팅 후에도 연결이 유지되도록 **로그인 시 자동 시작**이 기본으로 등록됩니다(트레이/메뉴바 또는 원격 설정에서 언제든 켜고 끌 수 있으며 설정값은 기기에 저장됩니다).
 2. **기기 등록**: 첫 실행 시 기본 브라우저가 열리면 Google 계정으로 로그인하고 화면의 확인 코드를 확인한 뒤 기기를 등록합니다.
-3. **원격 연결**: [maruremote.highmaru.com](https://maruremote.highmaru.com)의 **내 기기** 목록에서 온라인 상태인 기기를 누르면 바로 원격 화면이 열립니다.
+3. **원격 연결**: [remote.highmaru.com](https://remote.highmaru.com)의 **내 기기** 목록에서 온라인 상태인 기기를 누르면 바로 원격 화면이 열립니다.
 
 ### macOS 권한 설정 안내
+- 첫 실행 시 **화면 기록** 또는 **손쉬운 사용** 권한이 꺼져 있으면 권한 상태와 시스템 설정 바로가기 안내 창이 자동으로 표시됩니다.
+- 메뉴바 아이콘의 **화면 기록 설정 열기** / **손쉬운 사용 설정 열기**에서도 언제든 **시스템 설정 → 개인정보 보호 및 보안**으로 바로 이동할 수 있습니다.
 - 터미널에서 실행 권한이 필요할 경우:
   ```bash
   chmod +x maruremote-macos-arm64  # Apple Silicon
   chmod +x maruremote-macos-amd64  # Intel
   ```
-- **시스템 설정 → 개인정보 보호 및 보안**에서 **화면 기록** 및 **손쉬운 사용** 권한을 허용해 주세요.
 
 ## 파일 무결성 확인 (SHA-256)
 
